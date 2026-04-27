@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oat UI Demo</title>
+  <link rel="stylesheet" href="dist/oat.min.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Oat UI Demo</h1>
+      <ul>
+        <li><a href="#buttons">Buttons</a></li>
+        <li><a href="#forms">Forms</a></li>
+        <li><a href="#cards">Cards</a></li>
+        <li><a href="#alerts">Alerts</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="buttons">
+      <h2>Buttons</h2>
+      <button>Default Button</button>
+      <button class="primary">Primary Button</button>
+      <button class="secondary">Secondary Button</button>
+      <button disabled>Disabled Button</button>
+    </section>
+
+    <section id="forms">
+      <h2>Forms</h2>
+      <form>
+        <fieldset>
+          <legend>Personal Information</legend>
+          <div>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your name">
+          </div>
+          <div>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter your email">
+          </div>
+          <div>
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Enter your message"></textarea>
+          </div>
+          <div>
+            <label>
+              <input type="checkbox" name="subscribe"> Subscribe to newsletter
+            </label>
+          </div>
+          <button type="submit">Submit</button>
+        </fieldset>
+      </form>
+    </section>
+
+    <section id="cards">
+      <h2>Cards</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+        <article>
+          <h3>Card Title 1</h3>
+          <p>This is a sample card content. Oat UI provides clean, semantic components with minimal styling.</p>
+          <footer>
+            <button>Learn More</button>
+          </footer>
+        </article>
+        <article>
+          <h3>Card Title 2</h3>
+          <p>Another card example. Oat is designed to be lightweight and easy to use without any dependencies.</p>
+          <footer>
+            <button>View Details</button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <section id="alerts">
+      <h2>Alerts</h2>
+      <div role="alert">
+        <strong>Info:</strong> This is an informational alert message.
+      </div>
+      <div role="alert" style="background-color: #d4edda; border-color: #c3e6cb; color: #155724;">
+        <strong>Success:</strong> This is a success alert message.
+      </div>
+      <div role="alert" style="background-color: #fff3cd; border-color: #ffeeba; color: #856404;">
+        <strong>Warning:</strong> This is a warning alert message.
+      </div>
+      <div role="alert" style="background-color: #f8d7da; border-color: #f5c6cb; color: #721c24;">
+        <strong>Error:</strong> This is an error alert message.
+      </div>
+    </section>
+
+    <section id="accordions">
+      <h2>Accordions (Details/Summary)</h2>
+      
+      <div style="background-color: var(--faint); border-radius: var(--radius-medium); padding: var(--space-4); margin-bottom: var(--space-4);">
+        <h3 style="margin-top: 0;">⌨️ Keyboard Access Guide</h3>
+        <p>The accordion component fully supports keyboard navigation:</p>
+        <ul>
+          <li><strong>Tab</strong>: Navigate to the next accordion summary</li>
+          <li><strong>Shift + Tab</strong>: Navigate to the previous accordion summary</li>
+          <li><strong>Enter</strong>: Toggle expand/collapse the focused accordion</li>
+          <li><strong>Space</strong>: Toggle expand/collapse the focused accordion</li>
+        </ul>
+        <p><strong>Focus Visual Feedback</strong>:</p>
+        <ul>
+          <li>When focused via keyboard, the summary will show a highlight outline and background</li>
+          <li>Hovering with mouse shows a subtle background change</li>
+          <li>Active/click state shows a slight press animation</li>
+        </ul>
+      </div>
+
+      <details>
+        <summary>Section 1: Introduction</summary>
+        <p>This is the content of section 1. You can click anywhere on the summary row to expand or collapse this section.</p>
+        <p>The click area has been optimized for mobile devices, so you should be able to click anywhere on the summary row, not just the text.</p>
+      </details>
+      <details>
+        <summary>Section 2: Features</summary>
+        <p>This is the content of section 2. Oat UI provides clean, semantic components with minimal styling.</p>
+        <ul>
+          <li>Lightweight (~8KB minified)</li>
+          <li>Zero dependencies</li>
+          <li>Semantic HTML</li>
+          <li>Mobile-friendly</li>
+          <li>Full keyboard accessibility support</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Section 3: Usage</summary>
+        <p>This is the content of section 3. Using Oat UI is simple - just include the CSS and JS files in your HTML.</p>
+        <pre><code>&lt;link rel="stylesheet" href="oat.min.css"&gt;
+&lt;script src="oat.min.js"&gt;&lt;/script&gt;</code></pre>
+      </details>
+      <details open>
+        <summary>Section 4: Default Open (for testing)</summary>
+        <p>This accordion is open by default. Use this to test closing it via keyboard.</p>
+        <p>Try using Tab to focus this section, then press Enter or Space to close it.</p>
+      </details>
+      <details>
+        <summary>Section 5: Test Keyboard Navigation</summary>
+        <p>Use this accordion to test the full keyboard navigation flow:</p>
+        <ol>
+          <li>Press Tab until this summary is focused (you'll see the focus outline)</li>
+          <li>Press Enter or Space to expand</li>
+          <li>Press Enter or Space again to collapse</li>
+          <li>Press Tab to move to the next accordion</li>
+        </ol>
+      </details>
+      <details disabled>
+        <summary>Section 6: Disabled State (Non-interactive)</summary>
+        <p>This accordion is disabled and cannot be expanded or collapsed.</p>
+        <p>It appears semi-transparent and does not respond to mouse clicks or keyboard input.</p>
+        <p>Note: The disabled attribute on details is not universally supported in all browsers, but the CSS provides visual feedback.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2024 Oat UI Demo. Built with Oat - Ultra-lightweight UI library.</p>
+  </footer>
+
+  <script src="dist/oat.min.js"></script>
+</body>
+</html>

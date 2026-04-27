@@ -6,6 +6,22 @@ description = "Collapsible sections using native <details> and <summary> element
 
 Use native `<details>` and `<summary>` for collapsible content.
 
+## Keyboard Accessibility
+
+The accordion component fully supports keyboard navigation:
+
+- **Tab**: Navigate to the next accordion summary
+- **Shift + Tab**: Navigate to the previous accordion summary
+- **Enter**: Toggle expand/collapse the focused accordion
+- **Space**: Toggle expand/collapse the focused accordion
+
+## Visual States
+
+- **Focus-visible**: When focused via keyboard, the summary shows a highlight outline and background
+- **Hover**: Hovering with mouse shows a subtle background change
+- **Active**: Click/press state shows a slight press animation
+- **Disabled**: Semi-transparent appearance, non-interactive
+
 {% demo() %}
 ```html
 <details>
@@ -18,9 +34,19 @@ Use native `<details>` and `<summary>` for collapsible content.
   <p>Include the CSS and JS files, then write semantic HTML. Most elements are styled by default.</p>
 </details>
 
+<details open>
+  <summary>Default Open</summary>
+  <p>Add the <code>open</code> attribute to have an accordion expanded by default.</p>
+</details>
+
 <details>
   <summary>Is it accessible</summary>
   <p>Yes! It uses semantic HTML and ARIA attributes. Keyboard navigation works out of the box.</p>
+  <ul>
+    <li>Tab to focus the summary</li>
+    <li>Press Enter or Space to toggle</li>
+    <li>Clear visual feedback for all interaction states</li>
+  </ul>
 </details>
 
 <details name="same">
