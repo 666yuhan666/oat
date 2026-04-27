@@ -29,6 +29,10 @@
     font-weight: var(--font-medium);
     cursor: pointer;
     user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    min-height: 48px;
+    position: relative;
     transition: background-color var(--transition-fast);
 
     &:hover {
