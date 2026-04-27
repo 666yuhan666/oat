@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oat UI - Accordion Component Demo</title>
+  <link rel="stylesheet" href="dist/oat.min.css">
+  <style>
+    .demo-section {
+      margin-bottom: var(--space-8);
+    }
+    .demo-title {
+      margin-bottom: var(--space-4);
+      padding-bottom: var(--space-2);
+      border-bottom: 1px solid var(--border);
+    }
+    .demo-description {
+      margin-bottom: var(--space-4);
+      color: var(--muted-foreground);
+    }
+    .interactive-guide {
+      background-color: var(--faint);
+      border-radius: var(--radius-medium);
+      padding: var(--space-4);
+      margin-bottom: var(--space-6);
+    }
+    .interactive-guide h3 {
+      margin-top: 0;
+    }
+    .keyboard-shortcuts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: var(--space-3);
+      margin-top: var(--space-3);
+    }
+    .keyboard-item {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+    }
+    .key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 3rem;
+      padding: var(--space-1) var(--space-2);
+      font-family: var(--font-mono);
+      font-size: var(--text-7);
+      background-color: var(--muted);
+      border-radius: var(--radius-small);
+      border: 1px solid var(--border);
+    }
+    .test-instructions {
+      background-color: var(--muted);
+      border-radius: var(--radius-medium);
+      padding: var(--space-3) var(--space-4);
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+    .test-instructions h4 {
+      margin-top: 0;
+      margin-bottom: var(--space-2);
+    }
+    .test-instructions ol {
+      margin: 0;
+      padding-inline-start: var(--space-6);
+    }
+    .test-instructions li {
+      margin-bottom: var(--space-1);
+    }
+    .comparison-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: var(--space-4);
+    }
+    .comparison-card {
+      background-color: var(--faint);
+      border-radius: var(--radius-medium);
+      padding: var(--space-4);
+    }
+    .comparison-card h4 {
+      margin-top: 0;
+      margin-bottom: var(--space-3);
+    }
+    .long-content-demo {
+      max-width: 800px;
+    }
+    .long-content-demo h4 {
+      margin-top: var(--space-4);
+      margin-bottom: var(--space-2);
+    }
+    .long-content-demo h4:first-child {
+      margin-top: 0;
+    }
+    .long-content-demo pre {
+      margin-top: var(--space-2);
+      margin-bottom: var(--space-4);
+    }
+    .long-content-demo ul {
+      margin-top: var(--space-2);
+    }
+    .grouped-label {
+      font-size: var(--text-7);
+      color: var(--muted-foreground);
+      margin-bottom: var(--space-2);
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <h1>Oat UI - Accordion Component Demo</h1>
+      <ul>
+        <li><a href="#expected-behavior">Expected Behavior</a></li>
+        <li><a href="#basic-examples">Basic Examples</a></li>
+        <li><a href="#long-content">Long Content</a></li>
+        <li><a href="#grouped">Grouped Accordions</a></li>
+        <li><a href="#multiple">Multiple Independent</a></li>
+        <li><a href="#keyboard-test">Keyboard Test</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="expected-behavior" class="demo-section">
+      <h2 class="demo-title">📋 Expected Behavior</h2>
+      
+      <div class="interactive-guide">
+        <h3>⌨️ Keyboard & Mouse Interaction Guide</h3>
+        
+        <div class="comparison-grid">
+          <div class="comparison-card">
+            <h4>🖱️ Mouse Click</h4>
+            <ul>
+              <li><strong>Hover:</strong> Background changes to muted color</li>
+              <li><strong>Click anywhere:</strong> Toggles expand/collapse</li>
+              <li><strong>Click area:</strong> Entire summary row (min 48px height)</li>
+              <li><strong>Visual feedback:</strong> Arrow rotates 180°, border appears below</li>
+            </ul>
+          </div>
+          
+          <div class="comparison-card">
+            <h4>📱 Mobile Touch</h4>
+            <ul>
+              <li><strong>Tap anywhere:</strong> Toggles state</li>
+              <li><strong>Double tap:</strong> No zoom (touch-action: manipulation)</li>
+              <li><strong>Tap highlight:</strong> None (transparent)</li>
+              <li><strong>Touch target:</strong> Minimum 48px height (WCAG compliant)</li>
+            </ul>
+          </div>
+          
+          <div class="comparison-card">
+            <h4>⌨️ Keyboard Navigation</h4>
+            <div class="keyboard-shortcuts">
+              <div class="keyboard-item">
+                <span class="key">Tab</span>
+                <span>Next accordion</span>
+              </div>
+              <div class="keyboard-item">
+                <span class="key">Shift</span><span class="key">Tab</span>
+                <span>Previous accordion</span>
+              </div>
+              <div class="keyboard-item">
+                <span class="key">Enter</span>
+                <span>Toggle expand/collapse</span>
+              </div>
+              <div class="keyboard-item">
+                <span class="key">Space</span>
+                <span>Toggle expand/collapse</span>
+              </div>
+            </div>
+          </div>
+          
+          <div class="comparison-card">
+            <h4>👁️ Visual States</h4>
+            <ul>
+              <li><strong>Default:</strong> Standard border styling</li>
+              <li><strong>Hover:</strong> Muted background</li>
+              <li><strong>Active:</strong> Slight press animation (1px translate)</li>
+              <li><strong>Focus-visible:</strong> 2px outline + muted background</li>
+              <li><strong>Expanded:</strong> Border below, arrow rotated 180°</li>
+              <li><strong>Disabled:</strong> 50% opacity, not-allowed cursor</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="basic-examples" class="demo-section">
+      <h2 class="demo-title">🎯 Basic Examples</h2>
+      <p class="demo-description">Simple accordions demonstrating core functionality. Test clicking anywhere on the summary row.</p>
+      
+      <details>
+        <summary>What is Oat UI?</summary>
+        <p>Oat is an ultra-lightweight HTML + CSS, semantic UI component library with zero dependencies. No framework, build, or dev complexity. Just include the tiny CSS and JS files.</p>
+        <p><strong>Key features:</strong></p>
+        <ul>
+          <li>~8KB minified and gzipped</li>
+          <li>Zero dependencies</li>
+          <li>Semantic HTML first</li>
+          <li>Full keyboard accessibility</li>
+          <li>Mobile-optimized touch targets</li>
+        </ul>
+      </details>
+
+      <details open>
+        <summary>Why use semantic HTML?</summary>
+        <p>Semantic HTML provides accessibility out of the box. Screen readers understand native elements like <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code> without any additional JavaScript or ARIA attributes.</p>
+        <p><strong>Benefits:</strong></p>
+        <ul>
+          <li>Better SEO (search engines understand semantic structure)</li>
+          <li>Improved accessibility (screen reader support)</li>
+          <li>Cleaner, more maintainable code</li>
+          <li>Future-proof (follows web standards)</li>
+          <li>Native keyboard navigation</li>
+        </ul>
+      </details>
+
+      <details disabled>
+        <summary>🔒 Coming Soon (Disabled State)</summary>
+        <p>This feature is not yet available.</p>
+        <p>Disabled accordions show 50% opacity and do not respond to clicks or keyboard input.</p>
+      </details>
+    </section>
+
+    <section id="long-content" class="demo-section">
+      <h2 class="demo-title">📄 Long Content Example</h2>
+      <p class="demo-description">Accordions can contain any type of content, including long text, lists, tables, and code blocks.</p>
+      
+      <div class="long-content-demo">
+        <details>
+          <summary>📦 Complete Installation Guide</summary>
+          
+          <h4>Method 1: Direct Download</h4>
+          <ol>
+            <li>Download <code>oat.min.css</code> and <code>oat.min.js</code></li>
+            <li>Place them in your project's assets folder</li>
+            <li>Include them in your HTML:</li>
+          </ol>
+          
+          <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;link rel="stylesheet" href="path/to/oat.min.css"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;!-- Your content here --&gt;
+  &lt;script src="path/to/oat.min.js"&gt;&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+
+          <h4>Method 2: CDN (Recommended)</h4>
+          <pre><code>&lt;link rel="stylesheet" href="https://unpkg.com/@knadh/oat/oat.min.css"&gt;
+&lt;script src="https://unpkg.com/@knadh/oat/oat.min.js"&gt;&lt;/script&gt;</code></pre>
+
+          <h4>Method 3: npm</h4>
+          <pre><code>npm install @knadh/oat</code></pre>
+
+          <h4>Verifying Installation</h4>
+          <p>After including the files, test with a simple button:</p>
+          <pre><code>&lt;button&gt;Test Button&lt;/button&gt;</code></pre>
+          <p>If the button has Oat's styling, the installation was successful!</p>
+
+          <h4>Troubleshooting</h4>
+          <ul>
+            <li><strong>Styles not applying:</strong> Check that the CSS file path is correct</li>
+            <li><strong>JavaScript not working:</strong> Ensure the JS file is included before any scripts that depend on it</li>
+            <li><strong>CDN issues:</strong> Try using a different CDN or download the files locally</li>
+            <li><strong>Specificity conflicts:</strong> Oat uses low-specificity selectors; check your CSS order</li>
+          </ul>
+        </details>
+
+        <details>
+          <summary>🎨 Customization Guide</summary>
+          
+          <h4>CSS Variables</h4>
+          <p>Oat UI uses CSS custom properties (variables) that you can override:</p>
+          
+          <pre><code>:root {
+  --primary: #574747;
+  --secondary: #f4f4f5;
+  --muted: #f4f4f5;
+  --border: #d4d4d8;
+  --ring: #574747;
+  
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-4: 1rem;
+  
+  --radius-small: 0.125rem;
+  --radius-medium: 0.375rem;
+  
+  --font-sans: system-ui, sans-serif;
+  --font-mono: ui-monospace, Consolas, monospace;
+}</code></pre>
+
+          <h4>Example: Custom Theme</h4>
+          <pre><code>:root {
+  --primary: #7c3aed;
+  --ring: #7c3aed;
+  --radius-medium: 0.5rem;
+}</code></pre>
+
+          <h4>Dark Mode Support</h4>
+          <p>Oat UI automatically supports dark mode using <code>light-dark()</code>:</p>
+          <pre><code>/* Automatic based on system preference */
+@media (prefers-color-scheme: dark) {
+  /* Your dark mode overrides */
+}</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <section id="grouped" class="demo-section">
+      <h2 class="demo-title">🔘 Grouped Accordions (Radio-like Behavior)</h2>
+      <p class="demo-description">Use the <code>name</code> attribute to group accordions. Only one accordion in the same group can be open at a time.</p>
+      
+      <p class="grouped-label">💡 These accordions share the same <code>name="pricing"</code> attribute. Opening one will close the others.</p>
+      
+      <details name="pricing">
+        <summary>🆓 Free Plan</summary>
+        <p>Perfect for personal projects and experimentation.</p>
+        <ul>
+          <li><strong>Projects:</strong> Up to 5</li>
+          <li><strong>Storage:</strong> 1GB</li>
+          <li><strong>Support:</strong> Community</li>
+          <li><strong>Features:</strong> Basic components</li>
+        </ul>
+        <p style="font-size: var(--text-1); font-weight: var(--font-bold); margin-top: var(--space-3);">$0<span style="font-size: var(--text-6); font-weight: var(--font-normal);">/month</span></p>
+        <button style="margin-top: var(--space-3);">Get Started Free</button>
+      </details>
+
+      <details name="pricing" open>
+        <summary>⭐ Pro Plan (Recommended)</summary>
+        <p>For professional developers and small teams.</p>
+        <ul>
+          <li><strong>Projects:</strong> Unlimited</li>
+          <li><strong>Storage:</strong> 100GB</li>
+          <li><strong>Support:</strong> Priority</li>
+          <li><strong>Features:</strong> All components + advanced</li>
+          <li><strong>Extras:</strong> Custom themes, analytics</li>
+        </ul>
+        <p style="font-size: var(--text-1); font-weight: var(--font-bold); margin-top: var(--space-3);">$19<span style="font-size: var(--text-6); font-weight: var(--font-normal);">/month</span></p>
+        <button style="margin-top: var(--space-3);">Start Free Trial</button>
+      </details>
+
+      <details name="pricing">
+        <summary>🏢 Enterprise Plan</summary>
+        <p>For large organizations with custom needs.</p>
+        <ul>
+          <li><strong>Everything in Pro:</strong> Yes</li>
+          <li><strong>Custom integrations:</strong> Yes</li>
+          <li><strong>Dedicated support:</strong> Yes</li>
+          <li><strong>SLA guarantee:</strong> 99.99% uptime</li>
+          <li><strong>Custom branding:</strong> Yes</li>
+          <li><strong>Security compliance:</strong> SOC 2, GDPR</li>
+        </ul>
+        <p style="font-size: var(--text-1); font-weight: var(--font-bold); margin-top: var(--space-3);">Custom<span style="font-size: var(--text-6); font-weight: var(--font-normal);">pricing</span></p>
+        <button style="margin-top: var(--space-3);">Contact Sales</button>
+      </details>
+    </section>
+
+    <section id="multiple" class="demo-section">
+      <h2 class="demo-title">📑 Multiple Independent Accordions</h2>
+      <p class="demo-description">Without the <code>name</code> attribute, all accordions can be open simultaneously. Perfect for comparison tables and FAQs.</p>
+      
+      <details>
+        <summary>📊 Package Size Comparison</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Library</th>
+              <th>CSS Size</th>
+              <th>JS Size</th>
+              <th>Total (min+gz)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Oat UI</strong></td>
+              <td>~32KB</td>
+              <td>~6KB</td>
+              <td><strong>~8KB</strong></td>
+            </tr>
+            <tr>
+              <td>Bootstrap</td>
+              <td>~150KB</td>
+              <td>~60KB</td>
+              <td>~60KB</td>
+            </tr>
+            <tr>
+              <td>Tailwind</td>
+              <td>Varies*</td>
+              <td>0KB</td>
+              <td>Varies*</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="font-size: var(--text-7); color: var(--muted-foreground); margin-top: var(--space-2);">* Depends on configuration and purging</p>
+      </details>
+
+      <details>
+        <summary>🎯 Feature Comparison</summary>
+        <table>
+          <thead>
+            <tr>
+              <th>Feature</th>
+              <th>Oat UI</th>
+              <th>Traditional Libraries</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Zero dependencies</td>
+              <td>✅</td>
+              <td>❌</td>
+            </tr>
+            <tr>
+              <td>Semantic HTML first</td>
+              <td>✅</td>
+              <td>⚠️ Class-based</td>
+            </tr>
+            <tr>
+              <td>No build required</td>
+              <td>✅</td>
+              <td>⚠️ Often required</td>
+            </tr>
+            <tr>
+              <td>Native accessibility</td>
+              <td>✅</td>
+              <td>⚠️ ARIA required</td>
+            </tr>
+            <tr>
+              <td>Keyboard navigation</td>
+              <td>✅ (native)</td>
+              <td>⚠️ JS required</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+
+      <details>
+        <summary>🛠️ Common Use Cases</summary>
+        
+        <h4>Perfect for:</h4>
+        <ul>
+          <li><strong>Documentation sites</strong> - FAQ sections, collapsible docs</li>
+          <li><strong>Product pages</strong> - Feature descriptions, pricing tables</li>
+          <li><strong>Admin panels</strong> - Settings sections, navigation menus</li>
+          <li><strong>Blog posts</strong> - Expandable code blocks, additional info</li>
+          <li><strong>Mobile apps</strong> - Optimized touch targets, small footprint</li>
+          <li><strong>Progressive web apps</strong> - Works offline with service workers</li>
+        </ul>
+        
+        <h4>When to consider alternatives:</h4>
+        <ul>
+          <li>Need complex nested accordions with JavaScript behavior</li>
+          <li>Require drag-and-drop reordering</li>
+          <li>Need animated transitions beyond what CSS provides</li>
+          <li>Require programmatic control (open/close via JS API)</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="keyboard-test" class="demo-section">
+      <h2 class="demo-title">⌨️ Keyboard Accessibility Test Area</h2>
+      <p class="demo-description">Use this section to test keyboard navigation. Press Tab to focus, Enter/Space to toggle.</p>
+      
+      <div class="test-instructions">
+        <h4>📋 Test Instructions:</h4>
+        <ol>
+          <li>Click anywhere on this page to focus it</li>
+          <li>Press <strong>Tab</strong> repeatedly to navigate through the accordions below</li>
+          <li>Watch for the <strong>focus outline</strong> around the focused summary</li>
+          <li>Press <strong>Enter</strong> or <strong>Space</strong> to toggle the focused accordion</li>
+          <li>Press <strong>Shift + Tab</strong> to navigate backwards</li>
+          <li>Verify the <strong>arrow icon rotates</strong> when expanded</li>
+          <li>Verify the <strong>border appears</strong> below expanded summaries</li>
+        </ol>
+      </div>
+
+      <details>
+        <summary>Test 1: Focus with Tab</summary>
+        <p><strong>What to observe:</strong></p>
+        <ul>
+          <li>A 2px solid outline appears around the summary</li>
+          <li>The background color changes to muted</li>
+          <li>The outline is inside the element (outline-offset: -2px)</li>
+        </ul>
+        <p><strong>Expected behavior:</strong> Focus styles should be clear but not intrusive.</p>
+      </details>
+
+      <details>
+        <summary>Test 2: Toggle with Enter</summary>
+        <p><strong>What to do:</strong></p>
+        <ol>
+          <li>Focus this accordion with Tab</li>
+          <li>Press <strong>Enter</strong> to expand</li>
+          <li>Press <strong>Enter</strong> again to collapse</li>
+        </ol>
+        <p><strong>Expected behavior:</strong> Enter should toggle the accordion state smoothly.</p>
+      </details>
+
+      <details>
+        <summary>Test 3: Toggle with Space</summary>
+        <p><strong>What to do:</strong></p>
+        <ol>
+          <li>Focus this accordion with Tab</li>
+          <li>Press <strong>Space</strong> to expand</li>
+          <li>Press <strong>Space</strong> again to collapse</li>
+        </ol>
+        <p><strong>Expected behavior:</strong> Space should work identically to Enter for toggling.</p>
+      </details>
+
+      <details open>
+        <summary>Test 4: Default Open (Test Closing)</summary>
+        <p>This accordion is open by default.</p>
+        <p><strong>What to do:</strong></p>
+        <ol>
+          <li>Focus this accordion with Tab</li>
+          <li>Press <strong>Enter</strong> or <strong>Space</strong> to close it</li>
+        </ol>
+        <p><strong>Expected behavior:</strong> Should collapse smoothly, arrow rotates back to original position.</p>
+      </details>
+
+      <details>
+        <summary>Test 5: Navigate Backwards (Shift+Tab)</summary>
+        <p><strong>What to do:</strong></p>
+        <ol>
+          <li>Focus this accordion</li>
+          <li>Press <strong>Shift + Tab</strong> to go to the previous accordion</li>
+          <li>Press <strong>Tab</strong> to come back</li>
+        </ol>
+        <p><strong>Expected behavior:</strong> Should navigate through all interactive elements in reverse order.</p>
+      </details>
+
+      <details>
+        <summary>Test 6: Full Cycle Navigation</summary>
+        <p><strong>What to do:</strong></p>
+        <ol>
+          <li>Start from the first accordion in this test section</li>
+          <li>Press <strong>Tab</strong> to navigate through all of them</li>
+          <li>Verify each one shows focus styles</li>
+          <li>Try expanding/collapsing each one with keyboard</li>
+        </ol>
+        <p><strong>Expected behavior:</strong> All accordions should be accessible via keyboard.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>Oat UI Accordion Component Demo</strong></p>
+    <p>Built with Oat - Ultra-lightweight, zero dependency UI library</p>
+    <p style="font-size: var(--text-7); color: var(--muted-foreground); margin-top: var(--space-2);">
+      Tested for: Mouse click, Keyboard navigation (Tab/Enter/Space), Mobile touch, Responsive design
+    </p>
+  </footer>
+
+  <script src="dist/oat.min.js"></script>
+</body>
+</html>
